@@ -1,0 +1,266 @@
+{
+ "_doc": "Spring-Gaus-Diverse: the fourteen Spring-Gaus synthetic objects with new materials and initial conditions. Read by preprocess/prepare_sgdiverse.py.",
+ "simulation": {
+  "dx": 0.0125,
+  "particles_per_cell": 8,
+  "fps": 33.33333,
+  "duration": 0.9,
+  "boundary": "separate",
+  "density": 1000.0,
+  "n_nodes": 2500,
+  "cfl": 0.3,
+  "max_dt": 0.0002
+ },
+ "evaluation": {
+  "n_observed_frames": 20,
+  "grid_dx": 0.0125,
+  "chamfer_frames": 30,
+  "resimulation_dx": 0.0125,
+  "resimulation_boundary": "separate",
+  "resimulation_offset": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "sequences": [
+  {
+   "sequence": "C_d02",
+   "object": "C",
+   "E": 44641,
+   "nu": 0.202,
+   "drop_height": 0.2,
+   "velocity": [
+    0.0,
+    -0.14,
+    0.0
+   ],
+   "angular_velocity": [
+    0.043,
+    -0.197,
+    0.1
+   ]
+  },
+  {
+   "sequence": "E_d04",
+   "object": "E",
+   "E": 80172,
+   "nu": 0.2813,
+   "drop_height": 0.2,
+   "velocity": [
+    0.0,
+    -0.034,
+    0.0
+   ],
+   "angular_velocity": [
+    -0.051,
+    -0.098,
+    0.128
+   ]
+  },
+  {
+   "sequence": "V_d00",
+   "object": "V",
+   "E": 30923,
+   "nu": 0.4312,
+   "drop_height": 0.2,
+   "velocity": [
+    0.0,
+    -0.167,
+    0.0
+   ],
+   "angular_velocity": [
+    0.056,
+    0.102,
+    0.035
+   ]
+  },
+  {
+   "sequence": "apple_d04",
+   "object": "apple",
+   "E": 82376,
+   "nu": 0.2265,
+   "drop_height": 0.2,
+   "velocity": [
+    0.0,
+    -0.2,
+    0.0
+   ],
+   "angular_velocity": [
+    -0.184,
+    0.04,
+    -0.023
+   ]
+  },
+  {
+   "sequence": "banana_d01",
+   "object": "banana",
+   "E": 20644,
+   "nu": 0.2021,
+   "drop_height": 0.069,
+   "velocity": [
+    0.0,
+    -0.088,
+    0.0
+   ],
+   "angular_velocity": [
+    0.096,
+    -0.005,
+    0.019
+   ]
+  },
+  {
+   "sequence": "chess_d01",
+   "object": "chess",
+   "E": 224350,
+   "nu": 0.1359,
+   "drop_height": 0.193,
+   "velocity": [
+    0.0,
+    -0.031,
+    0.0
+   ],
+   "angular_velocity": [
+    0.05,
+    -0.118,
+    -0.107
+   ]
+  },
+  {
+   "sequence": "cream_d03",
+   "object": "cream",
+   "E": 109834,
+   "nu": 0.2437,
+   "drop_height": 0.175,
+   "velocity": [
+    0.0,
+    -0.183,
+    0.0
+   ],
+   "angular_velocity": [
+    0.15,
+    -0.184,
+    0.071
+   ]
+  },
+  {
+   "sequence": "cross_d03",
+   "object": "cross",
+   "E": 285947,
+   "nu": 0.1966,
+   "drop_height": 0.082,
+   "velocity": [
+    0.0,
+    -0.178,
+    0.0
+   ],
+   "angular_velocity": [
+    -0.107,
+    -0.136,
+    0.174
+   ]
+  },
+  {
+   "sequence": "doraemon_d01",
+   "object": "doraemon",
+   "E": 995228,
+   "nu": 0.3334,
+   "drop_height": 0.2,
+   "velocity": [
+    0.0,
+    -0.165,
+    0.0
+   ],
+   "angular_velocity": [
+    0.113,
+    -0.134,
+    0.027
+   ]
+  },
+  {
+   "sequence": "droplet_d01",
+   "object": "droplet",
+   "E": 1652774,
+   "nu": 0.1044,
+   "drop_height": 0.2,
+   "velocity": [
+    0.0,
+    -0.061,
+    0.0
+   ],
+   "angular_velocity": [
+    0.181,
+    0.004,
+    0.15
+   ]
+  },
+  {
+   "sequence": "duck_d01",
+   "object": "duck",
+   "E": 1673983,
+   "nu": 0.3821,
+   "drop_height": 0.2,
+   "velocity": [
+    0.0,
+    -0.01,
+    0.0
+   ],
+   "angular_velocity": [
+    -0.047,
+    -0.033,
+    0.013
+   ]
+  },
+  {
+   "sequence": "rope_d01",
+   "object": "rope",
+   "E": 220017,
+   "nu": 0.2775,
+   "drop_height": 0.2,
+   "velocity": [
+    0.0,
+    -0.145,
+    0.0
+   ],
+   "angular_velocity": [
+    0.029,
+    -0.128,
+    -0.107
+   ]
+  },
+  {
+   "sequence": "toothpaste_d01",
+   "object": "toothpaste",
+   "E": 186752,
+   "nu": 0.2094,
+   "drop_height": 0.2,
+   "velocity": [
+    0.0,
+    -0.152,
+    0.0
+   ],
+   "angular_velocity": [
+    0.017,
+    -0.135,
+    0.172
+   ]
+  },
+  {
+   "sequence": "torus_d00",
+   "object": "torus",
+   "E": 32010,
+   "nu": 0.2876,
+   "drop_height": 0.084,
+   "velocity": [
+    0.0,
+    -0.077,
+    0.0
+   ],
+   "angular_velocity": [
+    0.165,
+    -0.024,
+    -0.2
+   ]
+  }
+ ]
+}

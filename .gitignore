@@ -1,0 +1,7 @@
+/data
+/output
+/checkpoints
+__pycache__/
+*.pyc
+wandb/
+nohup.out

@@ -1,0 +1,7 @@
+numpy==1.25.0
+scipy==1.15.3
+open3d==0.18.0
+einops==0.7.0
+opencv-python==4.6.0.66
+taichi==1.7.4
+Pillow==12.3.0
