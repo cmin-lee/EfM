@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="EfM: Simulation-Free Elastic Parameter Estimation from Observed Motion - Changmin Lee, Taein Kwon, Tae-Kyun Kim">
+  <meta name="description" content="EfM recovers Young's modulus and Poisson's ratio of freely moving objects from multi-view video with a single linear solve, without running a simulator.">
+  <meta name="keywords" content="Material Estimation, System Identification, Weak Form, Physics-Based Simulation, Graph Neural Network, 3D Vision">
+  <meta name="author" content="Changmin Lee, Taein Kwon, Tae-Kyun Kim">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="language" content="English">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="KAIST">
+  <meta property="og:title" content="EfM: Simulation-Free Elastic Parameter Estimation from Observed Motion">
+  <meta property="og:description" content="EfM recovers Young's modulus and Poisson's ratio of freely moving objects from multi-view video with a single linear solve, without running a simulator.">
+  <meta property="og:url" content="https://cmin-lee.github.io/EfM/">
+  <meta property="og:image" content="https://cmin-lee.github.io/EfM/static/images/teaser.png">
+  <meta property="og:image:alt" content="EfM - Teaser">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EfM: Simulation-Free Elastic Parameter Estimation from Observed Motion">
+  <meta name="twitter:description" content="EfM recovers Young's modulus and Poisson's ratio of freely moving objects from multi-view video with a single linear solve, without running a simulator.">
+  <meta name="twitter:image" content="https://cmin-lee.github.io/EfM/static/images/teaser.png">
+
+  <!-- Academic -->
+  <meta name="citation_title" content="EfM: Simulation-Free Elastic Parameter Estimation from Observed Motion">
+  <meta name="citation_author" content="Lee, Changmin">
+  <meta name="citation_author" content="Kwon, Taein">
+  <meta name="citation_author" content="Kim, Tae-Kyun">
+  <meta name="citation_publication_date" content="2026">
+
+  <meta name="theme-color" content="#2563eb">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <title>EfM - Changmin Lee, Taein Kwon, Tae-Kyun Kim</title>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍎</text></svg>">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+
+  <style>
+    .efm-name { color: #5b4bb5; }
+    .button.is-disabled-link { opacity: .55; pointer-events: none; }
+    .results-table-wrap { overflow-x: auto; }
+    table.results { margin: 0 auto; font-size: .9rem; border-collapse: collapse; }
+    table.results th, table.results td { padding: .35rem .6rem; text-align: center; border: none; white-space: nowrap; }
+    table.results thead tr:first-child th { border-top: 2px solid #333; }
+    table.results thead tr:last-child th { border-bottom: 1px solid #333; }
+    table.results tbody tr:last-child td { border-bottom: 2px solid #333; }
+    table.results td.method { text-align: left; }
+    table.results tr.ours td { background: #f1effa; font-weight: 700; }
+    table.results .sep { border-left: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title"><span class="efm-name">EfM</span>: Simulation-Free Elastic Parameter Estimation from Observed Motion</h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><a href="https://cmin-lee.github.io/" target="_blank">Changmin Lee</a><sup>1</sup>,</span>
+              <span class="author-block"><a href="https://taeinkwon.com/" target="_blank">Taein Kwon</a><sup>2*</sup>,</span>
+              <span class="author-block"><a href="https://sites.google.com/view/tkkim/" target="_blank">Tae-Kyun Kim</a><sup>1*</sup></span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup>1</sup>KAIST&nbsp;&nbsp;&nbsp;<sup>2</sup>University of Oxford<br><span style="font-size: 0.8em;">*Corresponding authors</span><br>ICLR 2027</span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="https://openreview.net/forum?id=VYHWC8PalE" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://youtu.be/tO-xpODt9e0" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-youtube"></i></span>
+                    <span>SuppVideo</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://github.com/cmin-lee/EfM" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-github"></i></span>
+                    <span>Code</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a aria-disabled="true" class="external-link button is-normal is-rounded is-dark" style="opacity: 0.55; pointer-events: none;">
+                    <span class="icon"><i class="ai ai-arxiv"></i></span>
+                    <span>arXiv (Coming soon)</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Teaser -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <video poster="static/images/efm_teaser_poster.jpg" autoplay controls muted loop playsinline preload="metadata" style="width:100%">
+        <source src="static/videos/efm_teaser.mp4" type="video/mp4">
+      </video>
+      <h2 class="subtitle has-text-centered">
+        <b>EfM estimates the elastic parameters of an object from its observed motion in under a second.</b>
+        Given the trajectory of the visible surface and a tetrahedral mesh of the object, EfM predicts the deformation gradient
+        <b>F</b> of every element with the F-GNN and recovers the material in a single linear solve, without running a simulator.
+        The estimated Young's modulus <i>E</i> and Poisson's ratio <i>&nu;</i> make the object ready to simulate.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<!-- Abstract -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Reconstructing an object's 3D geometry and appearance captures how it looks, but its material properties are needed to simulate how it responds to new forces.
+            Existing video-based material estimators either rely on costly inverse simulation or use feed-forward predictors whose material estimates are not explicitly constrained to satisfy the observed dynamics.
+            We present <b>EfM</b> (<b><u>E</u></b>lasticity <b><u>f</u></b>rom <b><u>M</u></b>otion), which directly recovers the elastic parameters of freely moving objects from multi-view video without running a simulator.
+            EfM makes this direct solve possible with two components: an F-GNN that infers unobserved volumetric deformation from visible surface motion, and a space-time weak formulation that avoids explicit acceleration estimation from observed surface trajectories.
+            Together, they reduce material estimation to a single linear solve for Young's modulus and Poisson's ratio.
+            On PAC-NeRF and Spring-Gaus-Diverse, EfM reduces Young's modulus error by 7.5&times; and 3.3&times; over the best baseline, respectively, predicts unseen future motion most accurately, and fits a sequence in 0.74&nbsp;s, three orders of magnitude faster than inverse simulation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Method -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <div class="container">
+        <h2 class="title is-3">Overview of EfM</h2>
+      </div>
+      <img src="static/images/method.png" class="center" alt="EfM overview: F-GNN predicts interior deformation gradients, the space-time weak form turns the governing equation into a linear system in the Lame parameters">
+      <h2 class="subtitle has-text-justified">
+        The input is the trajectory <i>&#x1D4AA;</i> of the surface visible in multi-view video (blue). From it, the F-GNN predicts
+        the deformation gradient <b>F</b> of every element of a tetrahedral mesh, including the occluded surface and the interior
+        (left), and the space-time weak form then gives <i>(E, &nu;)</i> by a single least-squares solve, without simulation (right).
+      </h2>
+    </div>
+  </div>
+</section>
+
+<!-- Quantitative -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Quantitative Comparison</h2>
+    <div class="results-table-wrap">
+      <table class="results">
+        <thead>
+          <tr>
+            <th rowspan="2">Method</th>
+            <th colspan="4" class="sep">PAC-NeRF</th>
+            <th colspan="4" class="sep">Spring-Gaus-Diverse</th>
+            <th rowspan="2" class="sep">Time (s)</th>
+          </tr>
+          <tr>
+            <th class="sep">|log E|&darr;</th><th>|&Delta;&nu;|&darr;</th><th>CD<sub>rec</sub>&darr;</th><th>CD<sub>pred</sub>&darr;</th>
+            <th class="sep">|log E|&darr;</th><th>|&Delta;&nu;|&darr;</th><th>CD<sub>rec</sub>&darr;</th><th>CD<sub>pred</sub>&darr;</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="ours"><td class="method">EfM (ours)</td><td class="sep">0.072</td><td>0.033</td><td>0.15</td><td>0.20</td><td class="sep">0.214</td><td>0.073</td><td>0.20</td><td>0.38</td><td class="sep" style="font-weight:400">0.74</td></tr>
+          <tr><td class="method">Vid2Sim (Stage I)</td><td class="sep">0.564</td><td>0.144</td><td>0.76</td><td>3.45</td><td class="sep"><u>0.698</u></td><td><u>0.156</u></td><td><u>0.62</u></td><td><u>0.97</u></td><td class="sep">0.12</td></tr>
+          <tr><td class="method">Vid2Sim (Stage I + II)</td><td class="sep"><u>0.542</u></td><td>0.161</td><td>0.77</td><td>3.32</td><td class="sep">0.733</td><td>0.161</td><td>0.82</td><td>1.27</td><td class="sep">1035</td></tr>
+          <tr><td class="method">PhysGM</td><td class="sep">0.805</td><td><u>0.072</u></td><td>1.16</td><td>3.28</td><td class="sep">1.014</td><td>0.231</td><td>1.54</td><td>3.61</td><td class="sep">0.11</td></tr>
+          <tr><td class="method">Spring-Gaus&dagger;</td><td class="sep">&ndash;</td><td>&ndash;</td><td><u>0.23</u></td><td><u>1.03</u></td><td class="sep">&ndash;</td><td>&ndash;</td><td>1.23</td><td>9.61</td><td class="sep">3376</td></tr>
+          <tr><td class="method">ReconPhys&dagger;</td><td class="sep">&ndash;</td><td>&ndash;</td><td>1.10</td><td>6.40</td><td class="sep">&ndash;</td><td>&ndash;</td><td>2.10</td><td>9.87</td><td class="sep">0.28</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="has-text-justified" style="margin-top: 1rem;">
+      CD (&times;10<sup>3</sup>&nbsp;mm<sup>2</sup>) is measured on the observed (rec) and unseen future (pred) windows after
+      rolling each method's (E, &nu;) through the same simulator, and rows marked &dagger; use their own solver. Time is the
+      fitting time per sequence on one GPU, averaged over the two benchmarks. Bold and underline mark the best and second best.
+    </p>
+  </div>
+</section>
+
+<!-- Qualitative -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <h2 class="title is-3">Qualitative Comparison</h2>
+      <img src="static/images/qualitative.jpg" class="center" alt="Qualitative comparison on PAC-NeRF and Spring-Gaus-Diverse">
+      <h2 class="subtitle has-text-justified">
+        <b>Qualitative comparison</b> on (a) PAC-NeRF and (b) Spring-Gaus-Diverse. Each method's estimated material is rolled out
+        from the same initial state, and its particles, colored by height in the first frame, are overlaid on the benchmark
+        rendering, which shows through wherever the prediction deviates. Vid2Sim I and II are Vid2Sim (Stage I) and (Stage I + II) in the table above.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<!-- Real captures -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <h2 class="title is-3">Real Captured Video</h2>
+      <img src="static/images/real_capture.jpg" class="center" alt="Real captured video: re-simulation with the estimated, 10x stiffer and 10x softer material on unseen frames">
+      <h2 class="subtitle has-text-justified">
+        <b>Real captured video, unseen frames.</b> With the material estimated from frames 0 to 11, EfM's re-simulation follows the
+        real object through the unseen frames, whereas the 10&times; stiffer material bounces too high and the 10&times; softer one
+        sinks. Columns are predicted frames 12, 14, 16 and 19 of the pig and the dog, and the three materials share the same
+        damping. Points show the simulated particles in one calibrated camera, colored by height at frame 0.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<!-- Supplementary video -->
+<section class="hero is-small" id="supp-video">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title is-3">Supplementary Video</h2>
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <div class="publication-video">
+            <iframe src="https://www.youtube.com/embed/tO-xpODt9e0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BibTeX -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <div class="bibtex-header">
+      <h2 class="title">BibTeX</h2>
+      <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+        <i class="fas fa-copy"></i>
+        <span class="copy-text">Copy</span>
+      </button>
+    </div>
+    <pre id="bibtex-code"><code>@inproceedings{lee2027efm,
+  title={EfM: Simulation-Free Elastic Parameter Estimation from Observed Motion},
+  author={Lee, Changmin and Kwon, Taein and Kim, Tae-Kyun},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027}
+}</code></pre>
+  </div>
+</section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+              Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  </main>
+
+</body>
+</html>
